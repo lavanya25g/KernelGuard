@@ -65,6 +65,62 @@ This project is currently under development as part of the Infotact Solutions in
 - Detailed security event logging.
 - Enhanced process isolation and enforcement.
 
+## Day 1 – Environment Setup and eBPF Verification
+
+**Date:** 24 December 2026
+
+### Completed Tasks
+
+- Set up WSL2 with Ubuntu 26.04.1 LTS.
+- Installed development tools: GCC, Clang, LLVM, Git and Python.
+- Verified the WSL2 Linux kernel version: `6.18.58.1-microsoft-standard-WSL2`.
+- Inspected kernel configuration and confirmed support for:
+  - `CONFIG_BPF`
+  - `CONFIG_BPF_SYSCALL`
+  - `CONFIG_BPF_JIT`
+  - `CONFIG_BPF_EVENTS`
+  - `CONFIG_BPF_LSM`
+  - `CONFIG_CGROUP_BPF`
+  - `CONFIG_KPROBES`
+  - `CONFIG_FTRACE`
+- Installed and verified `bpftool v7.7.0`.
+- Inspected available eBPF helpers and kernel capabilities.
+- Confirmed that eBPF programs are already loaded in the WSL2 kernel.
+- Installed BCC tools, Python bindings and development libraries.
+- Successfully verified Python BCC integration using `from bcc import BPF`.
+
+### Development Environment
+
+| Component | Version |
+|---|---|
+| OS | Ubuntu 26.04.1 LTS (WSL2) |
+| Python | 3.14.4 |
+| Clang | 21.1.8 |
+| LLVM | 21.1.8 |
+| Git | 2.53.0 |
+| bpftool | 7.7.0 |
+| BCC | 0.35.0 |
+
+### Verification Notes
+
+- Kernel-level eBPF configuration options are enabled.
+- Existing cgroup-based eBPF programs are visible through `bpftool`.
+- Tracefs is mounted and the syscall tracing event category is present.
+- The BPF filesystem mount and individual `execve` tracepoint availability still require verification.
+- Runtime BPF LSM activation has not yet been confirmed.
+
+### Pending Tasks
+
+- Verify the `execve` syscall tracepoint.
+- Create the KernelGuard source-code structure.
+- Develop and test the first custom eBPF process-monitoring program.
+- Implement the Python BCC controller.
+- Continue with network and filesystem monitoring.
+
+**Day 1 Outcome:** Development environment prepared, eBPF kernel capabilities inspected, and BCC successfully integrated with Python.
+
+The first custom KernelGuard monitoring program is the next development milestone.
+
 ## 👩‍💻 Developer
 
 **Lavanya Galagali**
