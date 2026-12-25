@@ -121,6 +121,52 @@ This project is currently under development as part of the Infotact Solutions in
 
 The first custom KernelGuard monitoring program is the next development milestone.
 
+## Day 2 – Linux Process Execution Monitoring
+
+### Objectives
+Explore Linux kernel tracing and understand how process execution events can be monitored using tracepoints.
+
+### Work Completed
+
+- Explored the Linux `tracefs` filesystem.
+- Located the `sys_enter_execve` system call tracepoint.
+- Inspected the tracepoint event format and identified important fields:
+  - `common_pid` – Process ID.
+  - `__syscall_nr` – System call number.
+  - `filename` – Executable filename.
+  - `argv` – Command-line arguments.
+  - `envp` – Environment variables.
+- Enabled the `sys_enter_execve` tracepoint.
+- Used `trace_pipe` to observe live process execution events.
+- Successfully verified that Linux records process execution activity.
+
+### Commands Explored
+
+```bash
+sudo ls /sys/kernel/tracing/events/syscalls/sys_enter_execve/
+
+sudo cat /sys/kernel/tracing/events/syscalls/sys_enter_execve/format
+
+sudo sh -c 'echo 1 > /sys/kernel/tracing/events/syscalls/sys_enter_execve/enable'
+
+sudo cat /sys/kernel/tracing/trace_pipe
+```
+
+### Key Learnings
+
+- Understanding Linux system calls.
+- Introduction to kernel tracepoints.
+- Exploring tracefs.
+- Observing process execution events.
+- Understanding how kernel-level monitoring works.
+
+### Next Steps
+
+- Develop an eBPF program to capture process execution events.
+- Integrate process monitoring into KernelGuard.
+- Process and analyze captured events.
+- Test the monitoring functionality.
+
 ## 👩‍💻 Developer
 
 **Lavanya Galagali**
